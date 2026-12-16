@@ -78,6 +78,11 @@ class WifiAdbAccessibilityService : AccessibilityService() {
             // ColorOS / Realme / OnePlus
             "com.coloros.safecenter",
             "com.oplus.safecenter",
+            // ColorOS 无线调试确认弹窗可能挂在这些包下
+            "com.oplus.wirelessdebugging",
+            "com.coloros.wirelessdebugging",
+            "com.oplus.settings",
+            "com.coloros.settings",
             // OriginOS / Vivo
             "com.iqoo.secure",
             "com.vivo.permissionmanager",
@@ -127,10 +132,16 @@ class WifiAdbAccessibilityService : AccessibilityService() {
             "Allow",
             "ALLOW",
             "总是允许",
-            "确定授权"
+            "确定授权",
+            // ColorOS 无线调试确认窗按钮
+            "开启",
+            "允许开启",
+            "本次允许",
+            "仅此次允许"
         )
 
-        private const val MAX_TRAVERSE_DEPTH = 8
+        // ColorOS 授权弹窗层级较深，放宽遍历深度
+        private const val MAX_TRAVERSE_DEPTH = 12
         private const val ACTION_COOLDOWN_MS = 600L
     }
 
