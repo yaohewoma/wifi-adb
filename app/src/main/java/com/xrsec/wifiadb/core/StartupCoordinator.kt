@@ -220,6 +220,12 @@ object StartupCoordinator {
                 // 具备系统设置权限，检查 WiFi 状态
                 if (NetworkUtils.isWifiConnected(context)) {
                     if (AppPreferences.isStartupEnableWirelessDebug(context)) {
+                        // FIX(ColorOS deadlock)：必须先武装无障碍自动点击窗口再触发开关。
+                        // ColorOS 等厂商写 adb_wifi_enabled=1 会弹「始终允许无线调试」
+                        // 确认窗，用户未确认前 adbd 不会启动、端口不会监听；原实现只在
+                        // isPortListening 成立后才 grantAuthPermit，形成死锁：弹窗没人
+                        // 点 → 端口永远起不来 → 永远拿不到授权窗口。
+                        WifiAdbAccessibilityService.grantAuthPermit(15000L)
                         // 启动无线调试
                         AdbController.setWirelessDebuggingEnabled(context, true, fixedPort)
                         delay(1200)
